@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Zadania - AJAX</title>
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.5.1/dist/leaflet.css" integrity="sha512-xwE/Az9zrjBIphAcBb3F6JVqxf46+CDLwfLMHloNu6KEQCAWi6HcDUbeOfBIptF7tcCzusKFjFw2yuvEpDL9wQ==" crossorigin=""/>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/leaflet@1.5.1/dist/leaflet.js" integrity="sha512-GffPMF3RvMeYyc1LWMHtK8EbPv0iNZ8/oTtHPx9/cc2ILxQ+u905qIwdpULaqDkyBKgOaB57QTMg7ztg8Jm2Og==" crossorigin=""></script>
+	<script src="js/jquery-3.3.1.min.js" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <style>
+        .country-map {
+            height: 500px;
+            border: 1px solid #aaa;
+            grid-area: map;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Dodaj klienta</h1>
+        <label>imię i nazwisko klienta: <input type="text" name="client_name" id="client_name"></label><br><br>
+        <label>nazwa ulicy wraz numerem budynku: <input type="text" name="client_street" id="client_street"></label><br><br>
+        <label>kod pocztowy: <input type="text" name="client_post_code" id="client_post_code"></label><br><br>
+        <label>miasto: <input type="text" name="client_city" id="client_city"></label><br><br>
+        <button id="addClientButton">Dodaj klienta</button>
+    </div>
+    <div>
+        <h1>Dodaj Rezerwacje</h1>
+        <label hidden><input type="text" id="id_client"></label>
+        <label>Apartament: <select name="id_apartment" id="id_apartment" style="width: 400px;"></select></label><br><br>
+        <label>Data i czas zameldowania: <input type="date" name="reservation_check_in" id="reservation_check_in"></label><br><br>
+        <label>Data i czas wymeldowania: <input type="date" name="reservation_check_out" id="reservation_check_out"></label><br><br>
+        <label>Notatka: <input type="text" name="reservation_note" id="reservation_note"></label><br><br>
+        <button id="addReservationButton">Dodaj Rezerwację</button>
+    </div>
+    <div>
+        <h1>Twoje rezerwacje</h1>
+        <div class="country-map" id="mapid"></div>
+        <button id="getReservations">Pokaz rezerwacje</button>
+    </div>
+    <div>
+        <h1>Znajdz klienta</h1>
+        <input type="text" id="getClientName">
+        <button id="getClient">Znajdz</button>
+    </div>
+</body>
+</html>
